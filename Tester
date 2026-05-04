@@ -1,22 +1,20 @@
 --[[
     ╔══════════════════════════════════════════════════════════════╗
-    ║         MAXX HUB  →  LUXURIOUS AESTHETIC EDITION             ║
-    ║  Cyraa • Tora • Fartez • NotZnx • Mystrix • Big Froot        ║
+    ║         MAXX HUB  →  LUXURY EDITION v2.1                     ║
+    ║  Animated Execute Reveal • Golden Particles • Aesthetic      ║
     ╚══════════════════════════════════════════════════════════════╝
 ]]
 
-print("[MAXX HUB] Initializing Luxurious Edition...")
+print("[MAXX HUB] Initializing Luxury Edition v2.1...")
 
 local success, err = pcall(function()
     local Players = game:GetService("Players")
     local TweenService = game:GetService("TweenService")
     local UserInputService = game:GetService("UserInputService")
-    local RunService = game:GetService("RunService")
     
     local player = Players.LocalPlayer
     local playerGui = player:WaitForChild("PlayerGui")
 
-    --// Configuration
     local CONFIG = {
         ScriptURL = "https://raw.githubusercontent.com/LynX99-9/komtolmmek2/refs/heads/main/kick%20a%20lucky%20block",
         ScriptURL2 = "https://raw.githubusercontent.com/gumanba/Scripts/main/KickaLuckyBlock",
@@ -40,7 +38,6 @@ local success, err = pcall(function()
         }
     }
 
-    --// Utility
     local function Create(className, properties)
         local instance = Instance.new(className)
         for prop, value in pairs(properties or {}) do
@@ -96,7 +93,6 @@ local success, err = pcall(function()
         DisplayOrder = 9999
     })
 
-    --// Rich blur overlay
     local blurOverlay = Create("Frame", {
         Size = UDim2.new(1, 0, 1, 0),
         BackgroundColor3 = Color3.fromRGB(5, 3, 8),
@@ -105,7 +101,6 @@ local success, err = pcall(function()
         Parent = screenGui
     })
 
-    --// Main frame
     local mainFrame = Create("Frame", {
         Name = "MainFrame",
         Size = UDim2.new(0, 0, 0, 0),
@@ -119,7 +114,6 @@ local success, err = pcall(function()
     })
     Create("UICorner", {CornerRadius = UDim.new(0, 24), Parent = mainFrame})
 
-    --// Luxury gold border
     local goldBorder = Create("UIStroke", {
         Color = CONFIG.Colors.Gold,
         Transparency = 0.75,
@@ -127,7 +121,6 @@ local success, err = pcall(function()
         Parent = mainFrame
     })
 
-    --// Inner glow frame
     local innerGlow = Create("Frame", {
         Size = UDim2.new(1, -4, 1, -4),
         Position = UDim2.new(0.5, 0, 0.5, 0),
@@ -144,13 +137,12 @@ local success, err = pcall(function()
         Parent = innerGlow
     })
 
-    --// Entrance animation
     Tween(mainFrame, 1, {
         Size = UDim2.new(0, 640, 0, 720)
     }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
     --// ═══════════════════════════════════════════════════════
-    --//  GOLDEN PARTICLE SYSTEM (Behind UI)
+    --//  GOLDEN PARTICLE SYSTEM
     --// ═══════════════════════════════════════════════════════
     local particleLayer = Create("Frame", {
         Size = UDim2.new(1, 0, 1, 0),
@@ -272,7 +264,6 @@ local success, err = pcall(function()
         ZIndex = 10
     })
 
-    --// Crown icon
     local crownIcon = Create("TextLabel", {
         Size = UDim2.new(0, 40, 0, 40),
         Position = UDim2.new(0.5, 0, 0, 18),
@@ -285,7 +276,6 @@ local success, err = pcall(function()
         ZIndex = 10
     })
 
-    --// Title with gold gradient
     local titleContainer = Create("Frame", {
         Size = UDim2.new(1, 0, 0, 45),
         Position = UDim2.new(0, 0, 0, 55),
@@ -315,7 +305,6 @@ local success, err = pcall(function()
         Parent = titleLabel
     })
 
-    --// Animated title shimmer
     task.spawn(function()
         while titleContainer.Parent do
             Tween(titleGradient, 3, {Rotation = titleGradient.Rotation + 90}, Enum.EasingStyle.Linear)
@@ -323,7 +312,6 @@ local success, err = pcall(function()
         end
     end)
 
-    --// Subtitle
     Create("TextLabel", {
         Size = UDim2.new(1, 0, 0, 20),
         Position = UDim2.new(0, 0, 0, 95),
@@ -337,7 +325,7 @@ local success, err = pcall(function()
     })
 
     --// ═══════════════════════════════════════════════════════
-    --//  SCRIPT CARDS — PROPERLY SPACED
+    --//  SCRIPT CARDS — WITH ANIMATED EXECUTE REVEAL
     --// ═══════════════════════════════════════════════════════
     local scrollFrame = Create("ScrollingFrame", {
         Size = UDim2.new(1, -60, 1, -200),
@@ -353,12 +341,11 @@ local success, err = pcall(function()
         AutomaticCanvasSize = Enum.AutomaticSize.Y
     })
 
-    --// FIX: Use UIListLayout with proper padding instead of UIGridLayout
     local listLayout = Create("UIListLayout", {
         FillDirection = Enum.FillDirection.Vertical,
         HorizontalAlignment = Enum.HorizontalAlignment.Center,
         VerticalAlignment = Enum.VerticalAlignment.Top,
-        Padding = UDim.new(0, 16),  -- 16px gap between cards
+        Padding = UDim.new(0, 16),
         Parent = scrollFrame
     })
 
@@ -374,18 +361,18 @@ local success, err = pcall(function()
     local cards = {}
 
     local function MakeScriptCard(data)
-        --// Card container — FIXED: explicit size, no overlap
+        --// Card container
         local card = Create("Frame", {
-            Size = UDim2.new(1, -20, 0, 110),  -- Full width minus padding, fixed height
+            Size = UDim2.new(1, -20, 0, 110),
             BackgroundColor3 = CONFIG.Colors.Surface,
-            BackgroundTransparency = 1,  -- Start invisible for animation
+            BackgroundTransparency = 1,
             BorderSizePixel = 0,
             Parent = scrollFrame,
             ZIndex = 10
         })
         Create("UICorner", {CornerRadius = UDim.new(0, 16), Parent = card})
 
-        --// Gold edge accent (top)
+        --// Top accent line
         local topAccent = Create("Frame", {
             Size = UDim2.new(1, -30, 0, 2),
             Position = UDim2.new(0.5, 0, 0, 0),
@@ -398,7 +385,7 @@ local success, err = pcall(function()
         })
         Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = topAccent})
 
-        --// Color dot indicator
+        --// Color dot
         local colorDot = Create("Frame", {
             Size = UDim2.new(0, 10, 0, 10),
             Position = UDim2.new(0, 20, 0, 22),
@@ -439,9 +426,10 @@ local success, err = pcall(function()
             ZIndex = 11
         })
 
-        --// Key badge
+        --// Key badge (if needed)
+        local keyBadge
         if data.key then
-            local keyBadge = Create("Frame", {
+            keyBadge = Create("Frame", {
                 Size = UDim2.new(0, 90, 0, 20),
                 Position = UDim2.new(0, 20, 0, 76),
                 BackgroundColor3 = CONFIG.Colors.SurfaceHover,
@@ -452,7 +440,7 @@ local success, err = pcall(function()
             })
             Create("UICorner", {CornerRadius = UDim.new(0, 6), Parent = keyBadge})
             
-            Create("TextLabel", {
+            local keyText = Create("TextLabel", {
                 Size = UDim2.new(1, 0, 1, 0),
                 BackgroundTransparency = 1,
                 Text = "🔑 KEY REQUIRED",
@@ -465,55 +453,79 @@ local success, err = pcall(function()
             })
         end
 
-        --// Execute button (right side)
-        local execBtn = Create("TextButton", {
-            Size = UDim2.new(0, 100, 0, 38),
-            Position = UDim2.new(1, -20, 0.5, 0),
+        --// ═══════════════════════════════════════════════════════
+        --//  ANIMATED EXECUTE BUTTON — SLIDES IN ON HOVER
+        --// ═══════════════════════════════════════════════════════
+        local execBtnContainer = Create("Frame", {
+            Size = UDim2.new(0, 110, 0, 42),
+            Position = UDim2.new(1, -10, 0.5, 0),
             AnchorPoint = Vector2.new(1, 0.5),
-            BackgroundColor3 = data.color,
             BackgroundTransparency = 1,
-            Text = "RUN",
+            BorderSizePixel = 0,
+            Parent = card,
+            ZIndex = 11,
+            ClipsDescendants = true
+        })
+
+        local execBtn = Create("TextButton", {
+            Size = UDim2.new(1, 0, 1, 0),
+            Position = UDim2.new(1, 0, 0, 0),  -- Start hidden to the right
+            BackgroundColor3 = data.color,
+            BackgroundTransparency = 0.15,
+            Text = "▶ EXECUTE",
             TextColor3 = CONFIG.Colors.Text,
             Font = Enum.Font.GothamBlack,
-            TextSize = 13,
-            TextTransparency = 1,
+            TextSize = 12,
             AutoButtonColor = false,
-            Parent = card,
-            ZIndex = 11
+            Parent = execBtnContainer,
+            ZIndex = 12
         })
         Create("UICorner", {CornerRadius = UDim.new(0, 10), Parent = execBtn})
 
-        --// Button gold border
         local btnStroke = Create("UIStroke", {
             Color = CONFIG.Colors.GoldDim,
-            Transparency = 1,
+            Transparency = 0.6,
             Thickness = 1.5,
             Parent = execBtn
         })
 
-        --// Hover effects
+        --// Hover effects — BUTTON REVEAL ANIMATION
         card.MouseEnter:Connect(function()
+            -- Card lift
             Tween(card, 0.3, {BackgroundColor3 = CONFIG.Colors.SurfaceHover})
             Tween(topAccent, 0.3, {Size = UDim2.new(1, -10, 0, 2.5)})
-        end)
-        card.MouseLeave:Connect(function()
-            Tween(card, 0.3, {BackgroundColor3 = CONFIG.Colors.Surface})
-            Tween(topAccent, 0.3, {Size = UDim2.new(1, -30, 0, 2)})
+            
+            -- Button slides in from right
+            Tween(execBtn, 0.35, {Position = UDim2.new(0, 0, 0, 0)}, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
+            Tween(execBtn, 0.35, {BackgroundTransparency = 0})
+            Tween(btnStroke, 0.35, {Transparency = 0.2, Color = CONFIG.Colors.Gold})
         end)
 
+        card.MouseLeave:Connect(function()
+            -- Card reset
+            Tween(card, 0.3, {BackgroundColor3 = CONFIG.Colors.Surface})
+            Tween(topAccent, 0.3, {Size = UDim2.new(1, -30, 0, 2)})
+            
+            -- Button slides out to right
+            Tween(execBtn, 0.3, {Position = UDim2.new(1, 0, 0, 0)}, Enum.EasingStyle.Quart, Enum.EasingDirection.In)
+            Tween(execBtn, 0.3, {BackgroundTransparency = 0.15})
+            Tween(btnStroke, 0.3, {Transparency = 0.6, Color = CONFIG.Colors.GoldDim})
+        end)
+
+        --// Button hover
         execBtn.MouseEnter:Connect(function()
-            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(0, 106, 0, 40)})
-            Tween(btnStroke, 0.2, {Transparency = 0.3, Color = CONFIG.Colors.Gold})
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(1, 4, 1, 4)})
+            Tween(btnStroke, 0.2, {Transparency = 0, Color = CONFIG.Colors.GoldBright})
         end)
         execBtn.MouseLeave:Connect(function()
-            Tween(execBtn, 0.2, {BackgroundTransparency = 0.2, Size = UDim2.new(0, 100, 0, 38)})
-            Tween(btnStroke, 0.2, {Transparency = 1, Color = CONFIG.Colors.GoldDim})
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(1, 0, 1, 0)})
+            Tween(btnStroke, 0.2, {Transparency = 0.2, Color = CONFIG.Colors.Gold})
         end)
 
         --// Click handler
         execBtn.MouseButton1Click:Connect(function()
-            execBtn.Text = "..."
-            Tween(execBtn, 0.15, {BackgroundTransparency = 0.5})
+            execBtn.Text = "⏳ LOADING..."
+            Tween(execBtn, 0.15, {BackgroundTransparency = 0.3})
             
             task.spawn(function()
                 local ok, result = pcall(function()
@@ -524,10 +536,10 @@ local success, err = pcall(function()
                 
                 if not ok then
                     warn("[MAXX HUB] Error: " .. tostring(result))
-                    execBtn.Text = "✕"
+                    execBtn.Text = "✕ FAILED"
                     execBtn.BackgroundColor3 = CONFIG.Colors.Error
                     task.wait(1.5)
-                    execBtn.Text = "RUN"
+                    execBtn.Text = "▶ EXECUTE"
                     execBtn.BackgroundColor3 = data.color
                 end
             end)
@@ -541,20 +553,20 @@ local success, err = pcall(function()
             descLabel = descLabel,
             execBtn = execBtn,
             btnStroke = btnStroke,
+            keyBadge = keyBadge,
             hasKey = data.key
         })
 
         return card
     end
 
-    --// Create all cards
     for _, data in ipairs(scriptsData) do
         MakeScriptCard(data)
     end
 
 --// PART 4 BELOW — COPY NEXT
     --// ═══════════════════════════════════════════════════════
-    --//  ENTRANCE ANIMATIONS — STAGGERED REVEAL
+    --//  ENTRANCE ANIMATIONS
     --// ═══════════════════════════════════════════════════════
     task.delay(0.5, function()
         for i, cardData in ipairs(cards) do
@@ -562,10 +574,10 @@ local success, err = pcall(function()
                 -- Card fade in
                 Tween(cardData.card, 0.6, {BackgroundTransparency = 0})
                 
-                -- Top accent slide
+                -- Top accent
                 Tween(cardData.topAccent, 0.5, {BackgroundTransparency = 0})
                 
-                -- Color dot pop
+                -- Color dot pop with bounce
                 task.delay(0.1, function()
                     Tween(cardData.colorDot, 0.4, {BackgroundTransparency = 0})
                 end)
@@ -578,24 +590,16 @@ local success, err = pcall(function()
                     Tween(cardData.descLabel, 0.5, {TextTransparency = 0})
                 end)
                 
-                -- Button reveal
-                task.delay(0.4, function()
-                    Tween(cardData.execBtn, 0.4, {BackgroundTransparency = 0.2, TextTransparency = 0})
-                    Tween(cardData.btnStroke, 0.4, {Transparency = 0.8})
-                end)
-                
                 -- Key badge if exists
-                if cardData.hasKey then
-                    for _, child in ipairs(cardData.card:GetDescendants()) do
-                        if child:IsA("Frame") and child ~= cardData.card and child ~= cardData.execBtn and child ~= cardData.colorDot and child ~= cardData.topAccent then
-                            Tween(child, 0.4, {BackgroundTransparency = 0})
-                            for _, txt in ipairs(child:GetDescendants()) do
-                                if txt:IsA("TextLabel") then
-                                    Tween(txt, 0.4, {TextTransparency = 0})
-                                end
+                if cardData.hasKey and cardData.keyBadge then
+                    task.delay(0.35, function()
+                        Tween(cardData.keyBadge, 0.4, {BackgroundTransparency = 0})
+                        for _, child in ipairs(cardData.keyBadge:GetDescendants()) do
+                            if child:IsA("TextLabel") then
+                                Tween(child, 0.4, {TextTransparency = 0})
                             end
                         end
-                    end
+                    end)
                 end
             end)
         end
@@ -663,7 +667,6 @@ local success, err = pcall(function()
     end)
 
     closeBtn.MouseButton1Click:Connect(function()
-        -- Exit animation
         for _, cardData in ipairs(cards) do
             Tween(cardData.card, 0.3, {BackgroundTransparency = 1})
             for _, child in ipairs(cardData.card:GetDescendants()) do
@@ -716,7 +719,7 @@ local success, err = pcall(function()
     end)
 
     --// ═══════════════════════════════════════════════════════
-    --//  BORDER PULSE & AMBIENT EFFECTS
+    --//  BORDER PULSE
     --// ═══════════════════════════════════════════════════════
     task.spawn(function()
         while mainFrame.Parent do
@@ -729,7 +732,7 @@ local success, err = pcall(function()
         end
     end)
 
-    print("[MAXX HUB] Luxury Edition Loaded Successfully")
+    print("[MAXX HUB] Luxury Edition v2.1 Loaded Successfully")
 end)
 
 if not success then
