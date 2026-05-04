@@ -1,18 +1,17 @@
 --[[
     ╔══════════════════════════════════════════════════════════════╗
-    ║         MAXX HUB  →  PROFESSIONAL SCRIPT SELECTOR            ║
+    ║         MAXX HUB  →  LUXURIOUS AESTHETIC EDITION             ║
     ║  Cyraa • Tora • Fartez • NotZnx • Mystrix • Big Froot        ║
     ╚══════════════════════════════════════════════════════════════╝
 ]]
 
-print("[MAXX HUB] Initializing Professional Edition...")
+print("[MAXX HUB] Initializing Luxurious Edition...")
 
 local success, err = pcall(function()
     local Players = game:GetService("Players")
     local TweenService = game:GetService("TweenService")
     local UserInputService = game:GetService("UserInputService")
     local RunService = game:GetService("RunService")
-    local HttpService = game:GetService("HttpService")
     
     local player = Players.LocalPlayer
     local playerGui = player:WaitForChild("PlayerGui")
@@ -26,20 +25,22 @@ local success, err = pcall(function()
         ScriptURL5 = "https://raw.githubusercontent.com/ummarxfarooq/mystrix-hub/refs/heads/main/loader",
         ScriptURL6 = "https://raw.githubusercontent.com/hanniii1/Loader/refs/heads/main/BFLoader.lua",
         Colors = {
-            Background = Color3.fromRGB(10, 10, 14),
-            Surface = Color3.fromRGB(22, 22, 30),
-            SurfaceHover = Color3.fromRGB(32, 32, 44),
-            Accent = Color3.fromRGB(88, 101, 242),
-            AccentGlow = Color3.fromRGB(120, 130, 255),
-            Text = Color3.fromRGB(240, 240, 245),
-            SubText = Color3.fromRGB(140, 140, 160),
-            Success = Color3.fromRGB(60, 220, 120),
-            Error = Color3.fromRGB(240, 80, 80),
-            Warning = Color3.fromRGB(255, 180, 60)
+            Background = Color3.fromRGB(8, 6, 12),
+            Surface = Color3.fromRGB(20, 16, 28),
+            SurfaceHover = Color3.fromRGB(32, 26, 44),
+            Gold = Color3.fromRGB(255, 215, 0),
+            GoldDim = Color3.fromRGB(200, 170, 80),
+            GoldBright = Color3.fromRGB(255, 240, 150),
+            RoseGold = Color3.fromRGB(230, 180, 140),
+            Text = Color3.fromRGB(250, 248, 255),
+            SubText = Color3.fromRGB(160, 150, 180),
+            Success = Color3.fromRGB(100, 255, 160),
+            Error = Color3.fromRGB(255, 80, 100),
+            Warning = Color3.fromRGB(255, 200, 80)
         }
     }
 
-    --// Utility Functions
+    --// Utility
     local function Create(className, properties)
         local instance = Instance.new(className)
         for prop, value in pairs(properties or {}) do
@@ -50,7 +51,7 @@ local success, err = pcall(function()
 
     local function Tween(instance, duration, props, style, direction)
         local info = TweenInfo.new(
-            duration or 0.3,
+            duration or 0.4,
             style or Enum.EasingStyle.Quart,
             direction or Enum.EasingDirection.Out
         )
@@ -88,23 +89,23 @@ local success, err = pcall(function()
     --//  MAIN SCREEN GUI
     --// ═══════════════════════════════════════════════════════
     local screenGui = Create("ScreenGui", {
-        Name = "MaxxHubPro",
+        Name = "MaxxHubLuxury",
         Parent = playerGui,
         ResetOnSpawn = false,
         ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
         DisplayOrder = 9999
     })
 
-    --// Background blur overlay
+    --// Rich blur overlay
     local blurOverlay = Create("Frame", {
         Size = UDim2.new(1, 0, 1, 0),
-        BackgroundColor3 = Color3.new(0, 0, 0),
-        BackgroundTransparency = 0.4,
+        BackgroundColor3 = Color3.fromRGB(5, 3, 8),
+        BackgroundTransparency = 0.35,
         BorderSizePixel = 0,
         Parent = screenGui
     })
 
-    --// Main container
+    --// Main frame
     local mainFrame = Create("Frame", {
         Name = "MainFrame",
         Size = UDim2.new(0, 0, 0, 0),
@@ -114,196 +115,405 @@ local success, err = pcall(function()
         BackgroundTransparency = 0.02,
         BorderSizePixel = 0,
         Parent = screenGui,
-        ClipsDescendants = true
+        ClipsDescendants = false
     })
-    Create("UICorner", {CornerRadius = UDim.new(0, 20), Parent = mainFrame})
+    Create("UICorner", {CornerRadius = UDim.new(0, 24), Parent = mainFrame})
 
-    --// Subtle border glow
-    local borderGlow = Create("UIStroke", {
-        Color = CONFIG.Colors.Accent,
-        Transparency = 0.85,
-        Thickness = 1.5,
+    --// Luxury gold border
+    local goldBorder = Create("UIStroke", {
+        Color = CONFIG.Colors.Gold,
+        Transparency = 0.75,
+        Thickness = 2,
         Parent = mainFrame
+    })
+
+    --// Inner glow frame
+    local innerGlow = Create("Frame", {
+        Size = UDim2.new(1, -4, 1, -4),
+        Position = UDim2.new(0.5, 0, 0.5, 0),
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundTransparency = 1,
+        BorderSizePixel = 0,
+        Parent = mainFrame
+    })
+    Create("UICorner", {CornerRadius = UDim.new(0, 22), Parent = innerGlow})
+    local innerStroke = Create("UIStroke", {
+        Color = CONFIG.Colors.RoseGold,
+        Transparency = 0.9,
+        Thickness = 1,
+        Parent = innerGlow
     })
 
     --// Entrance animation
-    Tween(mainFrame, 0.8, {
-        Size = UDim2.new(0, 560, 0, 640)
+    Tween(mainFrame, 1, {
+        Size = UDim2.new(0, 640, 0, 720)
     }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 
     --// ═══════════════════════════════════════════════════════
-    --//  HEADER SECTION
+    --//  GOLDEN PARTICLE SYSTEM (Behind UI)
+    --// ═══════════════════════════════════════════════════════
+    local particleLayer = Create("Frame", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundTransparency = 1,
+        Parent = mainFrame,
+        ZIndex = 0
+    })
+
+    local function SpawnGoldOrb()
+        local orb = Create("Frame", {
+            Size = UDim2.new(0, math.random(3, 8), 0, math.random(3, 8)),
+            Position = UDim2.new(math.random(), 0, 1.2, 0),
+            BackgroundColor3 = math.random() > 0.5 and CONFIG.Colors.Gold or CONFIG.Colors.RoseGold,
+            BackgroundTransparency = 0.2,
+            BorderSizePixel = 0,
+            Parent = particleLayer,
+            ZIndex = 0
+        })
+        Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = orb})
+        
+        local duration = math.random(10, 18)
+        local drift = math.random(-150, 150)
+        
+        Tween(orb, duration, {
+            Position = UDim2.new(orb.Position.X.Scale, drift, -0.2, 0),
+            BackgroundTransparency = 0.9,
+            Size = UDim2.new(0, 2, 0, 2)
+        }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+        
+        task.delay(duration + 0.5, function()
+            if orb then orb:Destroy() end
+        end)
+    end
+
+    local function SpawnGoldFlake()
+        local flake = Create("TextLabel", {
+            Text = math.random() > 0.5 and "✦" or "✧",
+            TextColor3 = CONFIG.Colors.GoldBright,
+            TextSize = math.random(10, 22),
+            Size = UDim2.new(0, 30, 0, 30),
+            Position = UDim2.new(math.random(), 0, math.random(), 0),
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BackgroundTransparency = 1,
+            Parent = particleLayer,
+            ZIndex = 0,
+            Font = Enum.Font.GothamBold,
+            TextTransparency = 0.4
+        })
+        
+        local duration = math.random(6, 12)
+        Tween(flake, duration, {
+            Position = flake.Position + UDim2.new(0, math.random(-80, 80), 0, math.random(-100, -40)),
+            TextTransparency = 1,
+            Rotation = math.random(-180, 180)
+        }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+        
+        task.delay(duration + 0.3, function()
+            if flake then flake:Destroy() end
+        end)
+    end
+
+    local function SpawnGoldStar()
+        local star = Create("TextLabel", {
+            Text = "★",
+            TextColor3 = CONFIG.Colors.Gold,
+            TextSize = math.random(8, 16),
+            Size = UDim2.new(0, 24, 0, 24),
+            Position = UDim2.new(math.random(), 0, math.random(), 0),
+            AnchorPoint = Vector2.new(0.5, 0.5),
+            BackgroundTransparency = 1,
+            Parent = particleLayer,
+            ZIndex = 0,
+            Font = Enum.Font.GothamBold,
+            TextTransparency = 0.5
+        })
+        
+        local duration = math.random(4, 10)
+        Tween(star, duration, {
+            TextTransparency = 0,
+            Size = UDim2.new(0, 28, 0, 28)
+        }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+        
+        task.delay(duration * 0.5, function()
+            Tween(star, duration * 0.5, {TextTransparency = 1, Size = UDim2.new(0, 20, 0, 20)})
+        end)
+        
+        task.delay(duration + 0.3, function()
+            if star then star:Destroy() end
+        end)
+    end
+
+    task.spawn(function()
+        while particleLayer.Parent do
+            SpawnGoldOrb()
+            task.wait(math.random() * 0.6 + 0.3)
+        end
+    end)
+    task.spawn(function()
+        while particleLayer.Parent do
+            SpawnGoldFlake()
+            task.wait(math.random() * 1.2 + 0.5)
+        end
+    end)
+    task.spawn(function()
+        while particleLayer.Parent do
+            SpawnGoldStar()
+            task.wait(math.random() * 2 + 1)
+        end
+    end)
+
+--// PART 3 BELOW — COPY NEXT
+    --// ═══════════════════════════════════════════════════════
+    --//  HEADER
     --// ═══════════════════════════════════════════════════════
     local header = Create("Frame", {
-        Size = UDim2.new(1, 0, 0, 100),
+        Size = UDim2.new(1, 0, 0, 120),
         BackgroundTransparency = 1,
-        Parent = mainFrame
+        Parent = mainFrame,
+        ZIndex = 10
     })
 
-    --// Brand mark
-    local brandLine = Create("Frame", {
-        Size = UDim2.new(0, 40, 0, 4),
-        Position = UDim2.new(0.5, 0, 0, 30),
+    --// Crown icon
+    local crownIcon = Create("TextLabel", {
+        Size = UDim2.new(0, 40, 0, 40),
+        Position = UDim2.new(0.5, 0, 0, 18),
         AnchorPoint = Vector2.new(0.5, 0),
-        BackgroundColor3 = CONFIG.Colors.Accent,
-        BorderSizePixel = 0,
-        Parent = header
+        BackgroundTransparency = 1,
+        Text = "👑",
+        Font = Enum.Font.GothamBold,
+        TextSize = 28,
+        Parent = header,
+        ZIndex = 10
     })
-    Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = brandLine})
 
-    --// Title
+    --// Title with gold gradient
+    local titleContainer = Create("Frame", {
+        Size = UDim2.new(1, 0, 0, 45),
+        Position = UDim2.new(0, 0, 0, 55),
+        BackgroundTransparency = 1,
+        Parent = header,
+        ZIndex = 10
+    })
+
     local titleLabel = Create("TextLabel", {
-        Size = UDim2.new(1, 0, 0, 40),
-        Position = UDim2.new(0, 0, 0, 42),
+        Size = UDim2.new(1, 0, 1, 0),
         BackgroundTransparency = 1,
         Text = "MAXX HUB",
-        TextColor3 = CONFIG.Colors.Text,
+        TextColor3 = CONFIG.Colors.Gold,
         Font = Enum.Font.GothamBlack,
-        TextSize = 36,
-        Parent = header
+        TextSize = 38,
+        Parent = titleContainer,
+        ZIndex = 10
     })
+
+    local titleGradient = Create("UIGradient", {
+        Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, CONFIG.Colors.Gold),
+            ColorSequenceKeypoint.new(0.5, CONFIG.Colors.GoldBright),
+            ColorSequenceKeypoint.new(1, CONFIG.Colors.RoseGold)
+        }),
+        Rotation = 45,
+        Parent = titleLabel
+    })
+
+    --// Animated title shimmer
+    task.spawn(function()
+        while titleContainer.Parent do
+            Tween(titleGradient, 3, {Rotation = titleGradient.Rotation + 90}, Enum.EasingStyle.Linear)
+            task.wait(3)
+        end
+    end)
 
     --// Subtitle
     Create("TextLabel", {
         Size = UDim2.new(1, 0, 0, 20),
-        Position = UDim2.new(0, 0, 0, 82),
+        Position = UDim2.new(0, 0, 0, 95),
         BackgroundTransparency = 1,
-        Text = "PROFESSIONAL SCRIPT EXECUTOR",
+        Text = "L U X U R Y   S C R I P T   S E L E C T O R",
         TextColor3 = CONFIG.Colors.SubText,
         Font = Enum.Font.GothamMedium,
-        TextSize = 12,
-        Parent = header
+        TextSize = 11,
+        Parent = header,
+        ZIndex = 10
     })
 
     --// ═══════════════════════════════════════════════════════
-    --//  SCRIPT GRID
+    --//  SCRIPT CARDS — PROPERLY SPACED
     --// ═══════════════════════════════════════════════════════
     local scrollFrame = Create("ScrollingFrame", {
-        Size = UDim2.new(1, -48, 1, -180),
-        Position = UDim2.new(0.5, 0, 0, 110),
+        Size = UDim2.new(1, -60, 1, -200),
+        Position = UDim2.new(0.5, 0, 0, 125),
         AnchorPoint = Vector2.new(0.5, 0),
         BackgroundTransparency = 1,
         Parent = mainFrame,
-        ScrollBarThickness = 2,
-        ScrollBarImageColor3 = CONFIG.Colors.Accent,
+        ZIndex = 10,
+        ScrollBarThickness = 3,
+        ScrollBarImageColor3 = CONFIG.Colors.GoldDim,
         BorderSizePixel = 0,
         CanvasSize = UDim2.new(0, 0, 0, 0),
         AutomaticCanvasSize = Enum.AutomaticSize.Y
     })
 
-    local gridLayout = Create("UIGridLayout", {
-        CellSize = UDim2.new(0, 240, 0, 130),
-        CellPadding = UDim2.new(0, 14, 0, 14),
+    --// FIX: Use UIListLayout with proper padding instead of UIGridLayout
+    local listLayout = Create("UIListLayout", {
+        FillDirection = Enum.FillDirection.Vertical,
         HorizontalAlignment = Enum.HorizontalAlignment.Center,
         VerticalAlignment = Enum.VerticalAlignment.Top,
+        Padding = UDim.new(0, 16),  -- 16px gap between cards
         Parent = scrollFrame
     })
 
     local scriptsData = {
-        {name = "CYRAA HUB", desc = "Original Lucky Block executor", color = Color3.fromRGB(160, 90, 255), url = CONFIG.ScriptURL},
-        {name = "TORA IS ME", desc = "Alternative with enhanced features", color = Color3.fromRGB(255, 85, 85), url = CONFIG.ScriptURL2},
-        {name = "FARTEZ HUB", desc = "Advanced automation tools", color = Color3.fromRGB(255, 130, 0), url = CONFIG.ScriptURL3},
-        {name = "NOTZNX", desc = "Lightweight & fast execution", color = Color3.fromRGB(0, 230, 180), url = CONFIG.ScriptURL4, key = true},
-        {name = "MYSTRIX HUB", desc = "Premium op script loader", color = Color3.fromRGB(255, 40, 180), url = CONFIG.ScriptURL5, key = true},
-        {name = "BIG FROOT", desc = "Enhanced gameplay features", color = Color3.fromRGB(255, 100, 50), url = CONFIG.ScriptURL6, key = true}
+        {name = "CYRAA HUB", desc = "Original Lucky Block executor with stable performance", color = Color3.fromRGB(160, 90, 255), url = CONFIG.ScriptURL},
+        {name = "TORA IS ME", desc = "Alternative script with enhanced bypass features", color = Color3.fromRGB(255, 85, 85), url = CONFIG.ScriptURL2},
+        {name = "FARTEZ HUB", desc = "Powerful automation and advanced tool suite", color = Color3.fromRGB(255, 130, 0), url = CONFIG.ScriptURL3},
+        {name = "NOTZNX", desc = "Lightweight executor with fast reliable injection", color = Color3.fromRGB(0, 230, 180), url = CONFIG.ScriptURL4, key = true},
+        {name = "MYSTRIX HUB", desc = "Premium op loader with exclusive features", color = Color3.fromRGB(255, 40, 180), url = CONFIG.ScriptURL5, key = true},
+        {name = "BIG FROOT", desc = "Enhanced gameplay with custom mod integrations", color = Color3.fromRGB(255, 100, 50), url = CONFIG.ScriptURL6, key = true}
     }
 
-    local function MakeScriptCard(data)
-        local card = Create("Frame", {
-            Size = UDim2.new(0, 240, 0, 130),
-            BackgroundColor3 = CONFIG.Colors.Surface,
-            BorderSizePixel = 0,
-            Parent = scrollFrame
-        })
-        Create("UICorner", {CornerRadius = UDim.new(0, 14), Parent = card})
+    local cards = {}
 
-        --// Accent bar (left side)
-        local accentBar = Create("Frame", {
-            Size = UDim2.new(0, 4, 1, -20),
-            Position = UDim2.new(0, 10, 0.5, 0),
-            AnchorPoint = Vector2.new(0, 0.5),
-            BackgroundColor3 = data.color,
+    local function MakeScriptCard(data)
+        --// Card container — FIXED: explicit size, no overlap
+        local card = Create("Frame", {
+            Size = UDim2.new(1, -20, 0, 110),  -- Full width minus padding, fixed height
+            BackgroundColor3 = CONFIG.Colors.Surface,
+            BackgroundTransparency = 1,  -- Start invisible for animation
             BorderSizePixel = 0,
-            Parent = card
+            Parent = scrollFrame,
+            ZIndex = 10
         })
-        Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = accentBar})
+        Create("UICorner", {CornerRadius = UDim.new(0, 16), Parent = card})
+
+        --// Gold edge accent (top)
+        local topAccent = Create("Frame", {
+            Size = UDim2.new(1, -30, 0, 2),
+            Position = UDim2.new(0.5, 0, 0, 0),
+            AnchorPoint = Vector2.new(0.5, 0),
+            BackgroundColor3 = data.color,
+            BackgroundTransparency = 1,
+            BorderSizePixel = 0,
+            Parent = card,
+            ZIndex = 11
+        })
+        Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = topAccent})
+
+        --// Color dot indicator
+        local colorDot = Create("Frame", {
+            Size = UDim2.new(0, 10, 0, 10),
+            Position = UDim2.new(0, 20, 0, 22),
+            BackgroundColor3 = data.color,
+            BackgroundTransparency = 1,
+            BorderSizePixel = 0,
+            Parent = card,
+            ZIndex = 11
+        })
+        Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = colorDot})
 
         --// Script name
-        Create("TextLabel", {
-            Size = UDim2.new(1, -40, 0, 24),
-            Position = UDim2.new(0, 24, 0, 14),
+        local nameLabel = Create("TextLabel", {
+            Size = UDim2.new(1, -60, 0, 26),
+            Position = UDim2.new(0, 38, 0, 16),
             BackgroundTransparency = 1,
             Text = data.name,
             TextColor3 = CONFIG.Colors.Text,
             Font = Enum.Font.GothamBold,
-            TextSize = 17,
-            Parent = card
+            TextSize = 18,
+            TextTransparency = 1,
+            Parent = card,
+            ZIndex = 11
         })
 
         --// Description
-        Create("TextLabel", {
-            Size = UDim2.new(1, -40, 0, 32),
-            Position = UDim2.new(0, 24, 0, 40),
+        local descLabel = Create("TextLabel", {
+            Size = UDim2.new(1, -60, 0, 28),
+            Position = UDim2.new(0, 20, 0, 44),
             BackgroundTransparency = 1,
             Text = data.desc,
             TextColor3 = CONFIG.Colors.SubText,
             Font = Enum.Font.Gotham,
-            TextSize = 11,
+            TextSize = 12,
             TextWrapped = true,
-            Parent = card
+            TextTransparency = 1,
+            Parent = card,
+            ZIndex = 11
         })
 
-        --// Key indicator
+        --// Key badge
         if data.key then
-            Create("TextLabel", {
-                Size = UDim2.new(0, 80, 0, 18),
-                Position = UDim2.new(0, 24, 0, 76),
+            local keyBadge = Create("Frame", {
+                Size = UDim2.new(0, 90, 0, 20),
+                Position = UDim2.new(0, 20, 0, 76),
+                BackgroundColor3 = CONFIG.Colors.SurfaceHover,
                 BackgroundTransparency = 1,
-                Text = "🔑 External Key",
+                BorderSizePixel = 0,
+                Parent = card,
+                ZIndex = 11
+            })
+            Create("UICorner", {CornerRadius = UDim.new(0, 6), Parent = keyBadge})
+            
+            Create("TextLabel", {
+                Size = UDim2.new(1, 0, 1, 0),
+                BackgroundTransparency = 1,
+                Text = "🔑 KEY REQUIRED",
                 TextColor3 = CONFIG.Colors.Warning,
                 Font = Enum.Font.GothamBold,
-                TextSize = 10,
-                Parent = card
+                TextSize = 9,
+                TextTransparency = 1,
+                Parent = keyBadge,
+                ZIndex = 12
             })
         end
 
-        --// Execute button
+        --// Execute button (right side)
         local execBtn = Create("TextButton", {
-            Size = UDim2.new(1, -32, 0, 36),
-            Position = UDim2.new(0.5, 0, 1, -10),
-            AnchorPoint = Vector2.new(0.5, 1),
+            Size = UDim2.new(0, 100, 0, 38),
+            Position = UDim2.new(1, -20, 0.5, 0),
+            AnchorPoint = Vector2.new(1, 0.5),
             BackgroundColor3 = data.color,
-            BackgroundTransparency = 0.15,
-            Text = "EXECUTE",
+            BackgroundTransparency = 1,
+            Text = "RUN",
             TextColor3 = CONFIG.Colors.Text,
             Font = Enum.Font.GothamBlack,
             TextSize = 13,
+            TextTransparency = 1,
             AutoButtonColor = false,
-            Parent = card
+            Parent = card,
+            ZIndex = 11
         })
         Create("UICorner", {CornerRadius = UDim.new(0, 10), Parent = execBtn})
 
+        --// Button gold border
+        local btnStroke = Create("UIStroke", {
+            Color = CONFIG.Colors.GoldDim,
+            Transparency = 1,
+            Thickness = 1.5,
+            Parent = execBtn
+        })
+
         --// Hover effects
         card.MouseEnter:Connect(function()
-            Tween(card, 0.25, {BackgroundColor3 = CONFIG.Colors.SurfaceHover})
-            Tween(accentBar, 0.25, {Size = UDim2.new(0, 4, 1, -10)})
+            Tween(card, 0.3, {BackgroundColor3 = CONFIG.Colors.SurfaceHover})
+            Tween(topAccent, 0.3, {Size = UDim2.new(1, -10, 0, 2.5)})
         end)
         card.MouseLeave:Connect(function()
-            Tween(card, 0.25, {BackgroundColor3 = CONFIG.Colors.Surface})
-            Tween(accentBar, 0.25, {Size = UDim2.new(0, 4, 1, -20)})
+            Tween(card, 0.3, {BackgroundColor3 = CONFIG.Colors.Surface})
+            Tween(topAccent, 0.3, {Size = UDim2.new(1, -30, 0, 2)})
         end)
 
         execBtn.MouseEnter:Connect(function()
-            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(1, -28, 0, 38)})
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(0, 106, 0, 40)})
+            Tween(btnStroke, 0.2, {Transparency = 0.3, Color = CONFIG.Colors.Gold})
         end)
         execBtn.MouseLeave:Connect(function()
-            Tween(execBtn, 0.2, {BackgroundTransparency = 0.15, Size = UDim2.new(1, -32, 0, 36)})
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0.2, Size = UDim2.new(0, 100, 0, 38)})
+            Tween(btnStroke, 0.2, {Transparency = 1, Color = CONFIG.Colors.GoldDim})
         end)
 
         --// Click handler
         execBtn.MouseButton1Click:Connect(function()
-            execBtn.Text = "LOADING..."
-            execBtn.BackgroundTransparency = 0.5
+            execBtn.Text = "..."
+            Tween(execBtn, 0.15, {BackgroundTransparency = 0.5})
             
             task.spawn(function()
                 local ok, result = pcall(function()
@@ -314,48 +524,77 @@ local success, err = pcall(function()
                 
                 if not ok then
                     warn("[MAXX HUB] Error: " .. tostring(result))
-                    execBtn.Text = "FAILED"
+                    execBtn.Text = "✕"
                     execBtn.BackgroundColor3 = CONFIG.Colors.Error
                     task.wait(1.5)
-                    execBtn.Text = "EXECUTE"
+                    execBtn.Text = "RUN"
                     execBtn.BackgroundColor3 = data.color
-                    execBtn.BackgroundTransparency = 0.15
                 end
             end)
         end)
 
-        --// Entrance animation
-        card.BackgroundTransparency = 1
-        for _, child in ipairs(card:GetDescendants()) do
-            if child:IsA("TextLabel") or child:IsA("TextButton") then
-                child.TextTransparency = 1
-            elseif child:IsA("Frame") and child ~= card then
-                child.BackgroundTransparency = 1
-            end
-        end
+        table.insert(cards, {
+            card = card,
+            topAccent = topAccent,
+            colorDot = colorDot,
+            nameLabel = nameLabel,
+            descLabel = descLabel,
+            execBtn = execBtn,
+            btnStroke = btnStroke,
+            hasKey = data.key
+        })
 
         return card
     end
 
     --// Create all cards
-    local cards = {}
     for _, data in ipairs(scriptsData) do
-        table.insert(cards, MakeScriptCard(data))
+        MakeScriptCard(data)
     end
 
---// PART 3 BELOW — COPY NEXT
+--// PART 4 BELOW — COPY NEXT
     --// ═══════════════════════════════════════════════════════
-    --//  ENTRANCE ANIMATIONS
+    --//  ENTRANCE ANIMATIONS — STAGGERED REVEAL
     --// ═══════════════════════════════════════════════════════
-    task.delay(0.3, function()
-        for i, card in ipairs(cards) do
-            task.delay(i * 0.08, function()
-                Tween(card, 0.5, {BackgroundTransparency = 0})
-                for _, child in ipairs(card:GetDescendants()) do
-                    if child:IsA("TextLabel") or child:IsA("TextButton") then
-                        Tween(child, 0.4, {TextTransparency = 0})
-                    elseif child:IsA("Frame") and child ~= card then
-                        Tween(child, 0.4, {BackgroundTransparency = 0})
+    task.delay(0.5, function()
+        for i, cardData in ipairs(cards) do
+            task.delay(i * 0.12, function()
+                -- Card fade in
+                Tween(cardData.card, 0.6, {BackgroundTransparency = 0})
+                
+                -- Top accent slide
+                Tween(cardData.topAccent, 0.5, {BackgroundTransparency = 0})
+                
+                -- Color dot pop
+                task.delay(0.1, function()
+                    Tween(cardData.colorDot, 0.4, {BackgroundTransparency = 0})
+                end)
+                
+                -- Text fade
+                task.delay(0.2, function()
+                    Tween(cardData.nameLabel, 0.5, {TextTransparency = 0})
+                end)
+                task.delay(0.3, function()
+                    Tween(cardData.descLabel, 0.5, {TextTransparency = 0})
+                end)
+                
+                -- Button reveal
+                task.delay(0.4, function()
+                    Tween(cardData.execBtn, 0.4, {BackgroundTransparency = 0.2, TextTransparency = 0})
+                    Tween(cardData.btnStroke, 0.4, {Transparency = 0.8})
+                end)
+                
+                -- Key badge if exists
+                if cardData.hasKey then
+                    for _, child in ipairs(cardData.card:GetDescendants()) do
+                        if child:IsA("Frame") and child ~= cardData.card and child ~= cardData.execBtn and child ~= cardData.colorDot and child ~= cardData.topAccent then
+                            Tween(child, 0.4, {BackgroundTransparency = 0})
+                            for _, txt in ipairs(child:GetDescendants()) do
+                                if txt:IsA("TextLabel") then
+                                    Tween(txt, 0.4, {TextTransparency = 0})
+                                end
+                            end
+                        end
                     end
                 end
             end)
@@ -370,35 +609,49 @@ local success, err = pcall(function()
         Position = UDim2.new(0, 0, 1, 0),
         AnchorPoint = Vector2.new(0, 1),
         BackgroundTransparency = 1,
-        Parent = mainFrame
+        Parent = mainFrame,
+        ZIndex = 10
+    })
+
+    local footerLine = Create("Frame", {
+        Size = UDim2.new(0.3, 0, 0, 1),
+        Position = UDim2.new(0.5, 0, 0, 10),
+        AnchorPoint = Vector2.new(0.5, 0),
+        BackgroundColor3 = CONFIG.Colors.GoldDim,
+        BackgroundTransparency = 0.6,
+        BorderSizePixel = 0,
+        Parent = footer,
+        ZIndex = 10
     })
 
     Create("TextLabel", {
         Size = UDim2.new(1, 0, 0, 20),
-        Position = UDim2.new(0.5, 0, 0.5, 0),
-        AnchorPoint = Vector2.new(0.5, 0.5),
+        Position = UDim2.new(0.5, 0, 0, 18),
+        AnchorPoint = Vector2.new(0.5, 0),
         BackgroundTransparency = 1,
-        Text = "MAXX HUB Professional  •  6 Scripts  •  v2.0",
+        Text = "MAXX HUB  Luxury Edition  •  6 Premium Scripts",
         TextColor3 = CONFIG.Colors.SubText,
         Font = Enum.Font.Gotham,
-        TextSize = 11,
-        Parent = footer
+        TextSize = 10,
+        Parent = footer,
+        ZIndex = 10
     })
 
     --// ═══════════════════════════════════════════════════════
-    --//  CLOSE BUTTON (X)
+    --//  CLOSE BUTTON
     --// ═══════════════════════════════════════════════════════
     local closeBtn = Create("TextButton", {
-        Size = UDim2.new(0, 36, 0, 36),
-        Position = UDim2.new(1, -16, 0, 16),
+        Size = UDim2.new(0, 34, 0, 34),
+        Position = UDim2.new(1, -18, 0, 18),
         AnchorPoint = Vector2.new(1, 0),
         BackgroundColor3 = CONFIG.Colors.Surface,
         Text = "✕",
         TextColor3 = CONFIG.Colors.SubText,
         Font = Enum.Font.GothamBold,
-        TextSize = 16,
+        TextSize = 15,
         AutoButtonColor = false,
-        Parent = mainFrame
+        Parent = mainFrame,
+        ZIndex = 20
     })
     Create("UICorner", {CornerRadius = UDim.new(0, 10), Parent = closeBtn})
 
@@ -410,12 +663,25 @@ local success, err = pcall(function()
     end)
 
     closeBtn.MouseButton1Click:Connect(function()
-        Tween(mainFrame, 0.4, {
+        -- Exit animation
+        for _, cardData in ipairs(cards) do
+            Tween(cardData.card, 0.3, {BackgroundTransparency = 1})
+            for _, child in ipairs(cardData.card:GetDescendants()) do
+                if child:IsA("TextLabel") or child:IsA("TextButton") then
+                    Tween(child, 0.3, {TextTransparency = 1})
+                elseif child:IsA("Frame") then
+                    Tween(child, 0.3, {BackgroundTransparency = 1})
+                end
+            end
+        end
+        
+        Tween(mainFrame, 0.5, {
             Size = UDim2.new(0, 0, 0, 0),
             BackgroundTransparency = 1
         }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
-        Tween(blurOverlay, 0.4, {BackgroundTransparency = 1})
-        task.wait(0.4)
+        Tween(blurOverlay, 0.5, {BackgroundTransparency = 1})
+        
+        task.wait(0.5)
         screenGui:Destroy()
     end)
 
@@ -450,18 +716,20 @@ local success, err = pcall(function()
     end)
 
     --// ═══════════════════════════════════════════════════════
-    --//  BORDER GLOW PULSE
+    --//  BORDER PULSE & AMBIENT EFFECTS
     --// ═══════════════════════════════════════════════════════
     task.spawn(function()
         while mainFrame.Parent do
-            Tween(borderGlow, 2, {Transparency = 0.7})
-            task.wait(2)
-            Tween(borderGlow, 2, {Transparency = 0.9})
-            task.wait(2)
+            Tween(goldBorder, 2.5, {Transparency = 0.5})
+            Tween(innerStroke, 2.5, {Transparency = 0.7})
+            task.wait(2.5)
+            Tween(goldBorder, 2.5, {Transparency = 0.85})
+            Tween(innerStroke, 2.5, {Transparency = 0.95})
+            task.wait(2.5)
         end
     end)
 
-    print("[MAXX HUB] Professional Edition Loaded")
+    print("[MAXX HUB] Luxury Edition Loaded Successfully")
 end)
 
 if not success then
