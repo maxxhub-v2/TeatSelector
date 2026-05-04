@@ -1,0 +1,481 @@
+--[[
+    ╔══════════════════════════════════════════════════════════════╗
+    ║         MAXX HUB  →  PROFESSIONAL SCRIPT SELECTOR            ║
+    ║  Cyraa • Tora • Fartez • NotZnx • Mystrix • Big Froot        ║
+    ╚══════════════════════════════════════════════════════════════╝
+]]
+
+print("[MAXX HUB] Initializing Professional Edition...")
+
+local success, err = pcall(function()
+    local Players = game:GetService("Players")
+    local TweenService = game:GetService("TweenService")
+    local UserInputService = game:GetService("UserInputService")
+    local RunService = game:GetService("RunService")
+    local HttpService = game:GetService("HttpService")
+    
+    local player = Players.LocalPlayer
+    local playerGui = player:WaitForChild("PlayerGui")
+
+    --// Configuration
+    local CONFIG = {
+        ScriptURL = "https://raw.githubusercontent.com/LynX99-9/komtolmmek2/refs/heads/main/kick%20a%20lucky%20block",
+        ScriptURL2 = "https://raw.githubusercontent.com/gumanba/Scripts/main/KickaLuckyBlock",
+        ScriptURL3 = "https://raw.githubusercontent.com/fartez127-design/FARTEZHUB/refs/heads/main/FARTEZHUBXKickaLuckyBlock",
+        ScriptURL4 = "https://pastefy.app/hRlp73pi/raw",
+        ScriptURL5 = "https://raw.githubusercontent.com/ummarxfarooq/mystrix-hub/refs/heads/main/loader",
+        ScriptURL6 = "https://raw.githubusercontent.com/hanniii1/Loader/refs/heads/main/BFLoader.lua",
+        Colors = {
+            Background = Color3.fromRGB(10, 10, 14),
+            Surface = Color3.fromRGB(22, 22, 30),
+            SurfaceHover = Color3.fromRGB(32, 32, 44),
+            Accent = Color3.fromRGB(88, 101, 242),
+            AccentGlow = Color3.fromRGB(120, 130, 255),
+            Text = Color3.fromRGB(240, 240, 245),
+            SubText = Color3.fromRGB(140, 140, 160),
+            Success = Color3.fromRGB(60, 220, 120),
+            Error = Color3.fromRGB(240, 80, 80),
+            Warning = Color3.fromRGB(255, 180, 60)
+        }
+    }
+
+    --// Utility Functions
+    local function Create(className, properties)
+        local instance = Instance.new(className)
+        for prop, value in pairs(properties or {}) do
+            instance[prop] = value
+        end
+        return instance
+    end
+
+    local function Tween(instance, duration, props, style, direction)
+        local info = TweenInfo.new(
+            duration or 0.3,
+            style or Enum.EasingStyle.Quart,
+            direction or Enum.EasingDirection.Out
+        )
+        local tween = TweenService:Create(instance, info, props)
+        tween:Play()
+        return tween
+    end
+
+    local function SafeHttpGet(url)
+        local src
+        if game.HttpGet then
+            local ok, res = pcall(function() return game:HttpGet(url, true) end)
+            if ok and res then src = res end
+        end
+        if not src and syn and syn.request then
+            local ok, res = pcall(function()
+                local r = syn.request({Url = url, Method = "GET"})
+                return r and r.Body
+            end)
+            if ok and res then src = res end
+        end
+        if not src and request then
+            local ok, res = pcall(function()
+                local r = request({Url = url, Method = "GET"})
+                return r and r.Body
+            end)
+            if ok and res then src = res end
+        end
+        if not src then error("HTTP not supported") end
+        return src
+    end
+
+--// PART 2 BELOW — COPY NEXT
+    --// ═══════════════════════════════════════════════════════
+    --//  MAIN SCREEN GUI
+    --// ═══════════════════════════════════════════════════════
+    local screenGui = Create("ScreenGui", {
+        Name = "MaxxHubPro",
+        Parent = playerGui,
+        ResetOnSpawn = false,
+        ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+        DisplayOrder = 9999
+    })
+
+    --// Background blur overlay
+    local blurOverlay = Create("Frame", {
+        Size = UDim2.new(1, 0, 1, 0),
+        BackgroundColor3 = Color3.new(0, 0, 0),
+        BackgroundTransparency = 0.4,
+        BorderSizePixel = 0,
+        Parent = screenGui
+    })
+
+    --// Main container
+    local mainFrame = Create("Frame", {
+        Name = "MainFrame",
+        Size = UDim2.new(0, 0, 0, 0),
+        Position = UDim2.new(0.5, 0, 0.5, 0),
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundColor3 = CONFIG.Colors.Background,
+        BackgroundTransparency = 0.02,
+        BorderSizePixel = 0,
+        Parent = screenGui,
+        ClipsDescendants = true
+    })
+    Create("UICorner", {CornerRadius = UDim.new(0, 20), Parent = mainFrame})
+
+    --// Subtle border glow
+    local borderGlow = Create("UIStroke", {
+        Color = CONFIG.Colors.Accent,
+        Transparency = 0.85,
+        Thickness = 1.5,
+        Parent = mainFrame
+    })
+
+    --// Entrance animation
+    Tween(mainFrame, 0.8, {
+        Size = UDim2.new(0, 560, 0, 640)
+    }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+    --// ═══════════════════════════════════════════════════════
+    --//  HEADER SECTION
+    --// ═══════════════════════════════════════════════════════
+    local header = Create("Frame", {
+        Size = UDim2.new(1, 0, 0, 100),
+        BackgroundTransparency = 1,
+        Parent = mainFrame
+    })
+
+    --// Brand mark
+    local brandLine = Create("Frame", {
+        Size = UDim2.new(0, 40, 0, 4),
+        Position = UDim2.new(0.5, 0, 0, 30),
+        AnchorPoint = Vector2.new(0.5, 0),
+        BackgroundColor3 = CONFIG.Colors.Accent,
+        BorderSizePixel = 0,
+        Parent = header
+    })
+    Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = brandLine})
+
+    --// Title
+    local titleLabel = Create("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 40),
+        Position = UDim2.new(0, 0, 0, 42),
+        BackgroundTransparency = 1,
+        Text = "MAXX HUB",
+        TextColor3 = CONFIG.Colors.Text,
+        Font = Enum.Font.GothamBlack,
+        TextSize = 36,
+        Parent = header
+    })
+
+    --// Subtitle
+    Create("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 20),
+        Position = UDim2.new(0, 0, 0, 82),
+        BackgroundTransparency = 1,
+        Text = "PROFESSIONAL SCRIPT EXECUTOR",
+        TextColor3 = CONFIG.Colors.SubText,
+        Font = Enum.Font.GothamMedium,
+        TextSize = 12,
+        Parent = header
+    })
+
+    --// ═══════════════════════════════════════════════════════
+    --//  SCRIPT GRID
+    --// ═══════════════════════════════════════════════════════
+    local scrollFrame = Create("ScrollingFrame", {
+        Size = UDim2.new(1, -48, 1, -180),
+        Position = UDim2.new(0.5, 0, 0, 110),
+        AnchorPoint = Vector2.new(0.5, 0),
+        BackgroundTransparency = 1,
+        Parent = mainFrame,
+        ScrollBarThickness = 2,
+        ScrollBarImageColor3 = CONFIG.Colors.Accent,
+        BorderSizePixel = 0,
+        CanvasSize = UDim2.new(0, 0, 0, 0),
+        AutomaticCanvasSize = Enum.AutomaticSize.Y
+    })
+
+    local gridLayout = Create("UIGridLayout", {
+        CellSize = UDim2.new(0, 240, 0, 130),
+        CellPadding = UDim2.new(0, 14, 0, 14),
+        HorizontalAlignment = Enum.HorizontalAlignment.Center,
+        VerticalAlignment = Enum.VerticalAlignment.Top,
+        Parent = scrollFrame
+    })
+
+    local scriptsData = {
+        {name = "CYRAA HUB", desc = "Original Lucky Block executor", color = Color3.fromRGB(160, 90, 255), url = CONFIG.ScriptURL},
+        {name = "TORA IS ME", desc = "Alternative with enhanced features", color = Color3.fromRGB(255, 85, 85), url = CONFIG.ScriptURL2},
+        {name = "FARTEZ HUB", desc = "Advanced automation tools", color = Color3.fromRGB(255, 130, 0), url = CONFIG.ScriptURL3},
+        {name = "NOTZNX", desc = "Lightweight & fast execution", color = Color3.fromRGB(0, 230, 180), url = CONFIG.ScriptURL4, key = true},
+        {name = "MYSTRIX HUB", desc = "Premium op script loader", color = Color3.fromRGB(255, 40, 180), url = CONFIG.ScriptURL5, key = true},
+        {name = "BIG FROOT", desc = "Enhanced gameplay features", color = Color3.fromRGB(255, 100, 50), url = CONFIG.ScriptURL6, key = true}
+    }
+
+    local function MakeScriptCard(data)
+        local card = Create("Frame", {
+            Size = UDim2.new(0, 240, 0, 130),
+            BackgroundColor3 = CONFIG.Colors.Surface,
+            BorderSizePixel = 0,
+            Parent = scrollFrame
+        })
+        Create("UICorner", {CornerRadius = UDim.new(0, 14), Parent = card})
+
+        --// Accent bar (left side)
+        local accentBar = Create("Frame", {
+            Size = UDim2.new(0, 4, 1, -20),
+            Position = UDim2.new(0, 10, 0.5, 0),
+            AnchorPoint = Vector2.new(0, 0.5),
+            BackgroundColor3 = data.color,
+            BorderSizePixel = 0,
+            Parent = card
+        })
+        Create("UICorner", {CornerRadius = UDim.new(1, 0), Parent = accentBar})
+
+        --// Script name
+        Create("TextLabel", {
+            Size = UDim2.new(1, -40, 0, 24),
+            Position = UDim2.new(0, 24, 0, 14),
+            BackgroundTransparency = 1,
+            Text = data.name,
+            TextColor3 = CONFIG.Colors.Text,
+            Font = Enum.Font.GothamBold,
+            TextSize = 17,
+            Parent = card
+        })
+
+        --// Description
+        Create("TextLabel", {
+            Size = UDim2.new(1, -40, 0, 32),
+            Position = UDim2.new(0, 24, 0, 40),
+            BackgroundTransparency = 1,
+            Text = data.desc,
+            TextColor3 = CONFIG.Colors.SubText,
+            Font = Enum.Font.Gotham,
+            TextSize = 11,
+            TextWrapped = true,
+            Parent = card
+        })
+
+        --// Key indicator
+        if data.key then
+            Create("TextLabel", {
+                Size = UDim2.new(0, 80, 0, 18),
+                Position = UDim2.new(0, 24, 0, 76),
+                BackgroundTransparency = 1,
+                Text = "🔑 External Key",
+                TextColor3 = CONFIG.Colors.Warning,
+                Font = Enum.Font.GothamBold,
+                TextSize = 10,
+                Parent = card
+            })
+        end
+
+        --// Execute button
+        local execBtn = Create("TextButton", {
+            Size = UDim2.new(1, -32, 0, 36),
+            Position = UDim2.new(0.5, 0, 1, -10),
+            AnchorPoint = Vector2.new(0.5, 1),
+            BackgroundColor3 = data.color,
+            BackgroundTransparency = 0.15,
+            Text = "EXECUTE",
+            TextColor3 = CONFIG.Colors.Text,
+            Font = Enum.Font.GothamBlack,
+            TextSize = 13,
+            AutoButtonColor = false,
+            Parent = card
+        })
+        Create("UICorner", {CornerRadius = UDim.new(0, 10), Parent = execBtn})
+
+        --// Hover effects
+        card.MouseEnter:Connect(function()
+            Tween(card, 0.25, {BackgroundColor3 = CONFIG.Colors.SurfaceHover})
+            Tween(accentBar, 0.25, {Size = UDim2.new(0, 4, 1, -10)})
+        end)
+        card.MouseLeave:Connect(function()
+            Tween(card, 0.25, {BackgroundColor3 = CONFIG.Colors.Surface})
+            Tween(accentBar, 0.25, {Size = UDim2.new(0, 4, 1, -20)})
+        end)
+
+        execBtn.MouseEnter:Connect(function()
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0, Size = UDim2.new(1, -28, 0, 38)})
+        end)
+        execBtn.MouseLeave:Connect(function()
+            Tween(execBtn, 0.2, {BackgroundTransparency = 0.15, Size = UDim2.new(1, -32, 0, 36)})
+        end)
+
+        --// Click handler
+        execBtn.MouseButton1Click:Connect(function()
+            execBtn.Text = "LOADING..."
+            execBtn.BackgroundTransparency = 0.5
+            
+            task.spawn(function()
+                local ok, result = pcall(function()
+                    local src = SafeHttpGet(data.url)
+                    local fn = loadstring(src)
+                    if fn then fn() end
+                end)
+                
+                if not ok then
+                    warn("[MAXX HUB] Error: " .. tostring(result))
+                    execBtn.Text = "FAILED"
+                    execBtn.BackgroundColor3 = CONFIG.Colors.Error
+                    task.wait(1.5)
+                    execBtn.Text = "EXECUTE"
+                    execBtn.BackgroundColor3 = data.color
+                    execBtn.BackgroundTransparency = 0.15
+                end
+            end)
+        end)
+
+        --// Entrance animation
+        card.BackgroundTransparency = 1
+        for _, child in ipairs(card:GetDescendants()) do
+            if child:IsA("TextLabel") or child:IsA("TextButton") then
+                child.TextTransparency = 1
+            elseif child:IsA("Frame") and child ~= card then
+                child.BackgroundTransparency = 1
+            end
+        end
+
+        return card
+    end
+
+    --// Create all cards
+    local cards = {}
+    for _, data in ipairs(scriptsData) do
+        table.insert(cards, MakeScriptCard(data))
+    end
+
+--// PART 3 BELOW — COPY NEXT
+    --// ═══════════════════════════════════════════════════════
+    --//  ENTRANCE ANIMATIONS
+    --// ═══════════════════════════════════════════════════════
+    task.delay(0.3, function()
+        for i, card in ipairs(cards) do
+            task.delay(i * 0.08, function()
+                Tween(card, 0.5, {BackgroundTransparency = 0})
+                for _, child in ipairs(card:GetDescendants()) do
+                    if child:IsA("TextLabel") or child:IsA("TextButton") then
+                        Tween(child, 0.4, {TextTransparency = 0})
+                    elseif child:IsA("Frame") and child ~= card then
+                        Tween(child, 0.4, {BackgroundTransparency = 0})
+                    end
+                end
+            end)
+        end
+    end)
+
+    --// ═══════════════════════════════════════════════════════
+    --//  FOOTER
+    --// ═══════════════════════════════════════════════════════
+    local footer = Create("Frame", {
+        Size = UDim2.new(1, 0, 0, 50),
+        Position = UDim2.new(0, 0, 1, 0),
+        AnchorPoint = Vector2.new(0, 1),
+        BackgroundTransparency = 1,
+        Parent = mainFrame
+    })
+
+    Create("TextLabel", {
+        Size = UDim2.new(1, 0, 0, 20),
+        Position = UDim2.new(0.5, 0, 0.5, 0),
+        AnchorPoint = Vector2.new(0.5, 0.5),
+        BackgroundTransparency = 1,
+        Text = "MAXX HUB Professional  •  6 Scripts  •  v2.0",
+        TextColor3 = CONFIG.Colors.SubText,
+        Font = Enum.Font.Gotham,
+        TextSize = 11,
+        Parent = footer
+    })
+
+    --// ═══════════════════════════════════════════════════════
+    --//  CLOSE BUTTON (X)
+    --// ═══════════════════════════════════════════════════════
+    local closeBtn = Create("TextButton", {
+        Size = UDim2.new(0, 36, 0, 36),
+        Position = UDim2.new(1, -16, 0, 16),
+        AnchorPoint = Vector2.new(1, 0),
+        BackgroundColor3 = CONFIG.Colors.Surface,
+        Text = "✕",
+        TextColor3 = CONFIG.Colors.SubText,
+        Font = Enum.Font.GothamBold,
+        TextSize = 16,
+        AutoButtonColor = false,
+        Parent = mainFrame
+    })
+    Create("UICorner", {CornerRadius = UDim.new(0, 10), Parent = closeBtn})
+
+    closeBtn.MouseEnter:Connect(function()
+        Tween(closeBtn, 0.2, {BackgroundColor3 = CONFIG.Colors.Error, TextColor3 = CONFIG.Colors.Text})
+    end)
+    closeBtn.MouseLeave:Connect(function()
+        Tween(closeBtn, 0.2, {BackgroundColor3 = CONFIG.Colors.Surface, TextColor3 = CONFIG.Colors.SubText})
+    end)
+
+    closeBtn.MouseButton1Click:Connect(function()
+        Tween(mainFrame, 0.4, {
+            Size = UDim2.new(0, 0, 0, 0),
+            BackgroundTransparency = 1
+        }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+        Tween(blurOverlay, 0.4, {BackgroundTransparency = 1})
+        task.wait(0.4)
+        screenGui:Destroy()
+    end)
+
+    --// ═══════════════════════════════════════════════════════
+    --//  DRAG SUPPORT
+    --// ═══════════════════════════════════════════════════════
+    local dragging = false
+    local dragStart, startPos
+
+    header.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = mainFrame.Position
+        end
+    end)
+
+    UserInputService.InputChanged:Connect(function(input)
+        if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+            local delta = input.Position - dragStart
+            mainFrame.Position = UDim2.new(
+                startPos.X.Scale, startPos.X.Offset + delta.X,
+                startPos.Y.Scale, startPos.Y.Offset + delta.Y
+            )
+        end
+    end)
+
+    UserInputService.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = false
+        end
+    end)
+
+    --// ═══════════════════════════════════════════════════════
+    --//  BORDER GLOW PULSE
+    --// ═══════════════════════════════════════════════════════
+    task.spawn(function()
+        while mainFrame.Parent do
+            Tween(borderGlow, 2, {Transparency = 0.7})
+            task.wait(2)
+            Tween(borderGlow, 2, {Transparency = 0.9})
+            task.wait(2)
+        end
+    end)
+
+    print("[MAXX HUB] Professional Edition Loaded")
+end)
+
+if not success then
+    warn("[MAXX HUB] Critical Error: " .. tostring(err))
+    pcall(function()
+        local gui = Instance.new("ScreenGui", game.Players.LocalPlayer:WaitForChild("PlayerGui"))
+        local lbl = Instance.new("TextLabel", gui)
+        lbl.Size = UDim2.new(1, 0, 0, 60)
+        lbl.Position = UDim2.new(0, 0, 0.5, -30)
+        lbl.BackgroundColor3 = Color3.fromRGB(20, 0, 0)
+        lbl.TextColor3 = Color3.fromRGB(255, 60, 60)
+        lbl.Font = Enum.Font.GothamBold
+        lbl.TextSize = 16
+        lbl.Text = "[MAXX HUB] Error: " .. tostring(err)
+    end)
+end
+--// END OF SCRIPT
